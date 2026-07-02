@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>智能商城后台管理</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            height: 60px;
+            background: #2c3e50;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            font-size: 22px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .main {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 60px);
+        }
+        .sidebar {
+            width: 200px;
+            background: #34495e;
+            color: #fff;
+            padding: 20px 0;
+            flex-shrink: 0;
+        }
+        .sidebar ul {
+            list-style: none;
+        }
+        .sidebar ul li {
+            padding: 12px 25px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .sidebar ul li:hover {
+            background: #1abc9c;
+        }
+        .sidebar ul li a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+            background: #ecf0f1;
+            overflow: auto;
+        }
+        .content iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 6px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .logout-li {
+            margin-top: 30px;
+            border-top: 1px solid #46637f;
+            padding-top: 15px;
+        }
+        .logout-li a {
+            color: #e74c3c !important;
+        }
+        .sidebar .disabled-menu {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部标题 -->
+<div class="header">🛒 智能商城后台管理系统</div>
+
+<!-- 主体 -->
+<div class="main">
+    <!-- 左侧导航栏 -->
+    <div class="sidebar">
+        <ul>
+            <li><a href="/welcome" target="mainFrame">🏠 欢迎页</a></li>
+            <li><a href="/products" target="mainFrame">📦 商品管理</a></li>
+            <!-- 分类管理暂时隐藏（等实现分类管理功能后再放开） -->
+            <!-- <li><a href="/categories" target="mainFrame">📂 分类管理</a></li> -->
+            <li class="logout-li"><a href="/logout">🚪 退出登录</a></li>
+        </ul>
+    </div>
+
+    <!-- 右侧内容区 -->
+    <div class="content">
+        <iframe name="mainFrame" src="/welcome"></iframe>
+    </div>
+</div>
+
+</body>
+</html>
